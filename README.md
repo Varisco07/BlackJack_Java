@@ -1,5 +1,4 @@
 ## Progetto Blackjack – Relazione
-
 Questo progetto implementa un **gioco didattico di Blackjack** eseguibile da terminale. L'obiettivo è mostrare in modo semplice:
 - come funzionano le regole del Blackjack,
 - come gestire punteggi, Asso, banco e puntate,
@@ -13,6 +12,20 @@ La struttura è suddivisa in pacchetti:
 ---
 
 ## Struttura delle classi
+```
+Blackjack_Java
+      ├───.idea
+      ├───out
+      │   └───production
+      │       └───blackjack
+      │           ├───giocatori
+      │           ├───gioco
+      │           └───modello
+      └───src
+          ├───giocatori
+          ├───gioco
+          └───modello
+```
 
 ### Pacchetto `modello`
 
