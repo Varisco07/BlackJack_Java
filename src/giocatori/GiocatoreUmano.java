@@ -52,12 +52,12 @@ public class GiocatoreUmano extends Giocatore {
 
     public void stampaStatistiche() {
         int totaliGiocate = maniGiocate();
-        int percentualeVittoria = 0;
-        int percentualeSconfitta = 0;
+        double percentualeVittoria = 0;
+        double percentualeSconfitta = 0;
 
         if (totaliGiocate > 0) {
-            percentualeVittoria = (maniVinte * 100) / totaliGiocate;
-            percentualeSconfitta = (maniPerse * 100) / totaliGiocate;
+            percentualeVittoria = Math.round(((double) (maniVinte * 100) / totaliGiocate)*10.0)/ 10.0;
+            percentualeSconfitta = Math.round(((double) (maniPerse * 100) / totaliGiocate)*10.0)/ 10.0;
         }
 
         System.out.println();
