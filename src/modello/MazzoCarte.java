@@ -26,9 +26,9 @@ public class MazzoCarte {
 
         int[] valori = {11, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10};
         carte.clear();
-        for (int i = 0; i < semi.length; i++) {
+        for (String s : semi) {
             for (int j = 0; j < nomi.length; j++) {
-                Carta nuovaCarta = new Carta(semi[i], nomi[j], valori[j]);
+                Carta nuovaCarta = new Carta(s, nomi[j], valori[j]);
                 carte.add(nuovaCarta);
             }
         }

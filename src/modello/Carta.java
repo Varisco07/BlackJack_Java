@@ -2,8 +2,6 @@ package modello;
 
 
 public class Carta {
-
-    // Attributi privati della carta
     private String seme;
     private String nome;
     private int valore;
@@ -13,9 +11,6 @@ public class Carta {
         this.nome = nome;
         this.valore = valore;
     }
-
-    // --- Metodi getter ---
-
     public String getSeme() {
         return seme;
     }
