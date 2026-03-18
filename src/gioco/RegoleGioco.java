@@ -1,16 +1,6 @@
 package gioco;
 
-/**
- * Classe che contiene le regole del Blackjack
- * e i messaggi educativi da mostrare al giocatore.
- * Non ha costruttore speciale perche' usa solo metodi statici.
- */
 public class RegoleGioco {
-
-    /**
-     * Stampa tutte le regole del Blackjack a schermo.
-     * Viene chiamato all'inizio del gioco.
-     */
     public static void stampaRegole() {
         System.out.println("==============================================");
         System.out.println("         REGOLE DEL BLACKJACK");
@@ -46,10 +36,6 @@ public class RegoleGioco {
         System.out.println();
     }
 
-    /**
-     * Stampa il disclaimer obbligatorio.
-     * Viene mostrato prima di ogni mano.
-     */
     public static void stampaDisclaimer() {
         System.out.println();
         System.out.println("**********************************************");
@@ -61,10 +47,6 @@ public class RegoleGioco {
         System.out.println();
     }
 
-    /**
-     * Stampa il messaggio educativo finale.
-     * Viene mostrato quando il giocatore esce dal gioco.
-     */
     public static void stampaMessaggioFinale() {
         System.out.println();
         System.out.println("==============================================");

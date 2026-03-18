@@ -1,4 +1,3 @@
-// File: gioco/Blackjack.java
 package gioco;
 
 import modello.Carta;
@@ -7,27 +6,17 @@ import giocatori.GiocatoreUmano;
 import giocatori.Banco;
 import java.util.Scanner;
 
-/**
- * Classe principale che gestisce il flusso del gioco di Blackjack.
- * Coordina il mazzo, il giocatore umano e il banco.
- */
 public class Blackjack {
 
-    // Crediti iniziali del giocatore
     private static final int CREDITI_INIZIALI = 1000;
 
-    // Soglia minima di carte nel mazzo prima di ricrearlo
     private static final int SOGLIA_CARTE_MAZZO = 15;
 
-    // Oggetti del gioco
     private MazzoCarte mazzo;
     private GiocatoreUmano giocatore;
     private Banco banco;
     private Scanner tastiera;
 
-    /**
-     * Costruttore: inizializza tutti gli elementi del gioco.
-     */
     public Blackjack() {
         mazzo = new MazzoCarte();
         giocatore = new GiocatoreUmano("Giocatore", CREDITI_INIZIALI);
@@ -35,19 +24,14 @@ public class Blackjack {
         tastiera = new Scanner(System.in);
     }
 
-    /**
-     * Metodo principale che avvia e gestisce l'intero gioco.
-     */
+
     public void avviaGioco() {
-        // Mostriamo il benvenuto e le regole
         stampaBenvenuto();
         RegoleGioco.stampaRegole();
 
-        // Chiediamo il nome al giocatore
         System.out.print("Inserisci il tuo nome: ");
         String nomeGiocatore = tastiera.nextLine();
 
-        // Ricreiamo il giocatore con il nome scelto
         giocatore = new GiocatoreUmano(nomeGiocatore, CREDITI_INIZIALI);
 
         System.out.println();
@@ -55,59 +39,36 @@ public class Blackjack {
         System.out.println("Inizi con " + CREDITI_INIZIALI + " crediti.");
         System.out.println();
 
-        // Ciclo principale del gioco: continua finche' il giocatore
-        // vuole giocare e ha crediti disponibili
         boolean vuoleContinuare = true;
 
         while (vuoleContinuare && !giocatore.haFinitoCrediti()) {
-
-            // Mostriamo il disclaimer prima di ogni mano
             RegoleGioco.stampaDisclaimer();
-
-            // Giochiamo una mano
             giocaUnaMano();
-
-            // Mostriamo le statistiche dopo ogni mano
             giocatore.stampaStatistiche();
-
-            // Controlliamo se il giocatore ha ancora crediti
             if (giocatore.haFinitoCrediti()) {
                 System.out.println();
                 System.out.println("Hai esaurito tutti i tuoi crediti!");
                 System.out.println("La partita e' terminata.");
                 vuoleContinuare = false;
             } else {
-                // Chiediamo se vuole continuare a giocare
                 vuoleContinuare = chiediSeVuoleContinuare();
             }
         }
-
-        // Fine del gioco: mostriamo statistiche finali e messaggio educativo
         System.out.println();
         System.out.println("=== STATISTICHE FINALI ===");
         giocatore.stampaStatistiche();
         RegoleGioco.stampaMessaggioFinale();
 
-        // Chiudiamo lo Scanner
-        tastiera.close();
     }
-
-    /**
-     * Gestisce una singola mano di Blackjack.
-     */
     private void giocaUnaMano() {
-
-        // Controlliamo se il mazzo ha abbastanza carte
         if (mazzo.carteRimaste() < SOGLIA_CARTE_MAZZO) {
             System.out.println("Il mazzo sta per finire. Creo un nuovo mazzo...");
             mazzo.ricreaMazzo();
         }
-
-        // Svuotiamo le mani di giocatore e banco
         giocatore.svuotaMano();
         banco.svuotaMano();
 
-        // --- Fase 1: Chiediamo la puntata ---
+
         int puntata = chiediPuntata();
 
         System.out.println();
@@ -116,8 +77,6 @@ public class Blackjack {
         System.out.println("----------------------------------------------");
         System.out.println();
         aspetta(2000);
-
-        // --- Fase 2: Distribuzione iniziale (2 carte ciascuno) ---
         System.out.println("Distribuzione delle carte...");
         System.out.println();
 
@@ -156,7 +115,6 @@ public class Blackjack {
         boolean bancoHaBlackjack = banco.haBlackjack();
 
         if (giocatoreHaBlackjack && bancoHaBlackjack) {
-            // Entrambi hanno Blackjack: pareggio
             System.out.println("*** Entrambi hanno BLACKJACK! Pareggio! ***");
             banco.mostraMano();
             giocatore.registraPareggio();
@@ -164,7 +122,6 @@ public class Blackjack {
         }
 
         if (giocatoreHaBlackjack) {
-            // Solo il giocatore ha Blackjack: vince con bonus (paga 3:2)
             System.out.println("*** BLACKJACK! Hai vinto! ***");
             banco.mostraMano();
             int vincitaBlackjack = puntata + (puntata / 2); // Pagamento 3:2
@@ -175,7 +132,6 @@ public class Blackjack {
         }
 
         if (bancoHaBlackjack) {
-            // Solo il banco ha Blackjack: il giocatore perde
             System.out.println("*** Il Banco ha BLACKJACK! Hai perso! ***");
             banco.mostraMano();
             giocatore.rimuoviCrediti(puntata);
@@ -197,7 +153,6 @@ public class Blackjack {
             String scelta = tastiera.nextLine();
 
             if (scelta.equals("1")) {
-                // Il giocatore pesca una carta
                 Carta nuovaCarta = mazzo.pescaCarta();
                 giocatore.aggiungiCarta(nuovaCarta);
                 System.out.println();
@@ -219,14 +174,12 @@ public class Blackjack {
                 }
 
             } else if (scelta.equals("2")) {
-                // Il giocatore si ferma
                 System.out.println();
                 System.out.println("Ti sei fermato con " + giocatore.valoreMano() + " punti.");
                 aspetta(2000);
                 turnoGiocatoreFinito = true;
 
             } else if (scelta.equals("3")) {
-                // Double: il giocatore raddoppia la puntata, pesca una sola carta e poi sta
                 if (giocatore.numeroCarte() != 2) {
                     System.out.println("Puoi raddoppiare solo con le prime due carte.");
                     System.out.println();
@@ -273,8 +226,6 @@ public class Blackjack {
             System.out.println("Il Banco pesca: " + cartaBanco.toString());
             System.out.println();
             banco.mostraMano();
-
-            // Piccola pausa per rendere il gioco piu' leggibile
             aspetta(1000);
         }
 
@@ -291,14 +242,12 @@ public class Blackjack {
         int punteggioBanco = banco.valoreMano();
 
         if (banco.haSballato()) {
-            // Il banco ha sballato: vince il giocatore
             System.out.println("*** Il Banco ha sballato! HAI VINTO! ***");
             giocatore.aggiungiCrediti(puntata);
             giocatore.registraVittoria();
             System.out.println("Hai vinto " + puntata + " crediti!");
 
         } else if (punteggioGiocatore > punteggioBanco) {
-            // Il giocatore ha un punteggio piu' alto
             System.out.println("*** HAI VINTO! " + punteggioGiocatore
                     + " contro " + punteggioBanco + " ***");
             giocatore.aggiungiCrediti(puntata);
@@ -306,7 +255,6 @@ public class Blackjack {
             System.out.println("Hai vinto " + puntata + " crediti!");
 
         } else if (punteggioGiocatore < punteggioBanco) {
-            // Il banco ha un punteggio piu' alto
             System.out.println("*** HAI PERSO! " + punteggioGiocatore
                     + " contro " + punteggioBanco + " ***");
             giocatore.rimuoviCrediti(puntata);
@@ -314,20 +262,12 @@ public class Blackjack {
             System.out.println("Hai perso " + puntata + " crediti.");
 
         } else {
-            // Pareggio (push)
             System.out.println("*** PAREGGIO! Entrambi con " + punteggioGiocatore
                     + " punti ***");
             System.out.println("La puntata ti viene restituita.");
             giocatore.registraPareggio();
         }
     }
-
-    /**
-     * Chiede al giocatore quanto vuole puntare.
-     * Controlla che la puntata sia valida.
-     *
-     * @return la puntata scelta dal giocatore
-     */
     private int chiediPuntata() {
         int puntata = 0;
         boolean puntataValida = false;
@@ -343,7 +283,7 @@ public class Blackjack {
             int numero = 0;
 
             // Controlliamo che l'input contenga solo cifre
-            if (input.length() == 0) {
+            if (input.isEmpty()) {
                 inputValido = false;
             } else {
                 for (int i = 0; i < input.length(); i++) {
@@ -355,8 +295,6 @@ public class Blackjack {
             }
 
             if (inputValido) {
-                // Convertiamo la stringa in numero con Integer.parseInt
-                // Usiamo un try-catch semplice nel caso di numeri troppo grandi
                 try {
                     numero = Integer.parseInt(input);
                 } catch (NumberFormatException errore) {
@@ -382,12 +320,6 @@ public class Blackjack {
 
         return puntata;
     }
-
-    /**
-     * Chiede al giocatore se vuole giocare un'altra mano.
-     *
-     * @return true se il giocatore vuole continuare, false se vuole smettere
-     */
     private boolean chiediSeVuoleContinuare() {
         while (true) {
             System.out.println();
@@ -407,10 +339,6 @@ public class Blackjack {
             }
         }
     }
-
-    /**
-     * Stampa il messaggio di benvenuto.
-     */
     private void stampaBenvenuto() {
         System.out.println();
         System.out.println("==============================================");
@@ -425,18 +353,10 @@ public class Blackjack {
         System.out.println("==============================================");
         System.out.println();
     }
-
-    /**
-     * Fa una piccola pausa nel programma (in millisecondi).
-     * Serve per rendere il gioco piu' leggibile quando il banco pesca.
-     *
-     * @param millisecondi durata della pausa
-     */
     private void aspetta(int millisecondi) {
         try {
             Thread.sleep(millisecondi);
         } catch (InterruptedException errore) {
-            // Se la pausa viene interrotta, non facciamo nulla
         }
     }
 }
